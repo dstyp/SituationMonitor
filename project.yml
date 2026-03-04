@@ -1,0 +1,68 @@
+# project.yml — XcodeGen configuration
+# Run: xcodegen generate
+# Install XcodeGen: brew install xcodegen
+
+name: SituationMonitor
+
+options:
+  bundleIdPrefix: com.nordicappstudio
+  deploymentTarget:
+    tvOS: "17.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+  groupSortPosition: top
+  transitivelyLinkDependencies: false
+
+configs:
+  Debug:   debug
+  Release: release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: "N5882K6Q7Z"
+    ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  SituationMonitor:
+    type: application
+    platform: tvOS
+    deploymentTarget: "17.0"
+
+    sources:
+      - path: Sources
+        createIntermediateGroups: true
+
+    info:
+      path: Sources/App/Info.plist
+      properties:
+        CFBundleDisplayName:    "SituationMonitor"
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion:        "1"
+        UILaunchScreen:
+          UIColorName: ""
+        # Allow direct HTTP to all the source APIs.
+        # NSAllowsArbitraryLoads is acceptable here because we own the
+        # network calls and the APIs don't support arbitrary user input.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        # tvOS background audio for live streams
+        UIBackgroundModes:
+          - audio
+
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER:            com.nordicappstudio.situationmonitor
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_FILE:                       Sources/App/Info.plist
+        TARGETED_DEVICE_FAMILY:               "3"   # 3 = Apple TV
+        TVOS_DEPLOYMENT_TARGET:               "17.0"
+        SWIFT_EMIT_LOC_STRINGS:               YES
+
+    dependencies:
+      - sdk: AVKit.framework
+      - sdk: MapKit.framework
+      - sdk: NaturalLanguage.framework
+      - sdk: Security.framework
+      - sdk: CoreLocation.framework
