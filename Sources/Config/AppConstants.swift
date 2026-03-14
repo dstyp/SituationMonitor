@@ -2,11 +2,20 @@
 // SituationMonitor — global constants
 
 import Foundation
+import SwiftUI
 
 enum AppConstants {
 
     static let appName        = "SituationMonitor"
     static let appVersion     = "1.0.0"
+
+    #if os(tvOS)
+    static let platformName   = "tvOS"
+    #elseif os(iOS)
+    static let platformName   = "iPadOS"
+    #else
+    static let platformName   = "Unknown"
+    #endif
 
     // How often the data auto-refreshes (seconds).
     // TV is passive — 5 min is plenty.
@@ -54,4 +63,21 @@ enum AppConstants {
     // MARK: - Groq Model
 
     static let groqModel = "llama-3.1-8b-instant"
+
+    // MARK: - Dashboard Typography
+    // Centralized fixed-size fonts for the dense dashboard layout.
+    // tvOS Dynamic Type styles are too large for this UI, so we use
+    // fixed sizes with correct hierarchy. Adjust these constants to
+    // rescale the entire dashboard uniformly.
+
+    enum DashboardType {
+        static let title        = Font.system(size: 16, weight: .semibold)
+        static let badge        = Font.system(size: 11, weight: .medium)
+        static let severity     = Font.system(size: 11, weight: .medium)
+        static let meta         = Font.system(size: 12, weight: .medium, design: .monospaced)
+        static let location     = Font.system(size: 11, weight: .medium)
+        static let sectionLabel = Font.system(size: 11, weight: .bold).monospaced()
+        static let sectionCount = Font.system(size: 12, weight: .regular)
+        static let filterTag    = Font.system(size: 11, weight: .semibold)
+    }
 }

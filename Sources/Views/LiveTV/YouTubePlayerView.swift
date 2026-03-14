@@ -34,9 +34,15 @@ struct YouTubePlayerView: View {
                     .fontWeight(.bold)
                     .foregroundColor(.MTSPrimary)
 
+                #if os(tvOS)
                 Text("Watch live in the YouTube app")
                     .font(.title3)
                     .foregroundColor(.MTSSecondary)
+                #else
+                Text("Watch live on YouTube")
+                    .font(.title3)
+                    .foregroundColor(.MTSSecondary)
+                #endif
 
                 // Open button
                 Button {
@@ -53,10 +59,12 @@ struct YouTubePlayerView: View {
                 }
 
                 // Note
+                #if os(tvOS)
                 Text("The YouTube app must be installed on your Apple TV.")
                     .font(.caption)
                     .foregroundColor(.MTSSecondary)
                     .padding(.top, 8)
+                #endif
             }
             .padding(60)
         }

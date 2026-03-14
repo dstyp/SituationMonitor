@@ -69,10 +69,10 @@ struct DashboardView: View {
 
                                 Spacer()
 
-                                bottomPanels(width: contentGeo.size.width)
-                                    .frame(height: contentGeo.size.height * 0.40)
-                                    .allowsHitTesting(false)
-                                    .disabled(true)
+//                                bottomPanels(width: contentGeo.size.width)
+//                                    .frame(height: contentGeo.size.height * 0.40)
+//                                    .allowsHitTesting(false)
+//                                    .disabled(true)
                             }
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                         }
@@ -90,7 +90,9 @@ struct DashboardView: View {
             }
         }
         .ignoresSafeArea()
+        #if os(tvOS)
         .focusScope(dashboardFocusNamespace)
+        #endif
         .task(id: appState.refreshSequence) {
             await vm.load()
         }
@@ -240,6 +242,10 @@ private struct DashboardFeedRail: View {
             case .disaster: return .disaster
             }
         }
+
+        var color: Color {
+            category?.color ?? .MTSAccent
+        }
     }
 
     private var filteredItems: [NewsItem] {
@@ -284,6 +290,7 @@ private struct DashboardFeedRail: View {
                                 )
                             }
                             .buttonStyle(.plain)
+                            .focusEffectDisabled()
                             .focused($focusedItemID, equals: item.id)
                         }
                     }
@@ -329,13 +336,13 @@ private struct DashboardFeedRail: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .firstTextBaseline) {
                 Text("FEED")
-                    .font(.caption2.monospaced())
+                    .font(AppConstants.DashboardType.sectionLabel)
                     .foregroundColor(.white)
 
                 Spacer()
 
                 Text("\(filteredItems.count)")
-                    .font(.caption)
+                    .font(AppConstants.DashboardType.sectionCount)
                     .foregroundColor(.white.opacity(0.6))
                     .monospacedDigit()
             }
@@ -347,15 +354,18 @@ private struct DashboardFeedRail: View {
                             selectedTag = tag
                         } label: {
                             Text(tag.title)
-                                .font(.caption2)
-                                .fontWeight(.semibold)
-                                .foregroundColor(selectedTag == tag ? .white : .white.opacity(0.68))
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 5)
+                                .font(AppConstants.DashboardType.filterTag)
+                                .foregroundColor(selectedTag == tag ? tag.color : tag.color.opacity(0.92))
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 2)
                                 .background(
                                     Capsule(style: .continuous)
-                                        .fill(selectedTag == tag ? Color.white.opacity(0.22) : Color.white.opacity(0.09))
+                                        .fill(selectedTag == tag ? tag.color.opacity(0.24) : tag.color.opacity(0.10))
                                 )
+                                .overlay {
+                                    Capsule(style: .continuous)
+                                        .stroke(tag.color.opacity(selectedTag == tag ? 0.45 : 0.20), lineWidth: 0.8)
+                                }
                         }
                         .buttonStyle(.plain)
                     }
@@ -429,13 +439,14 @@ private struct DashboardFeedRow: View {
                 Spacer(minLength: 8)
 
                 Text(item.publishedAt.relativeString)
-                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                    .font(AppConstants.DashboardType.meta)
                     .foregroundColor(.white.opacity(0.56))
                     .lineLimit(1)
+                    
             }
 
             Text(item.title)
-                .font(.system(size: 16, weight: .semibold))
+                .font(AppConstants.DashboardType.title)
                 .foregroundColor(.white)
                 .multilineTextAlignment(.leading)
                 .lineLimit(3)
@@ -449,15 +460,16 @@ private struct DashboardFeedRow: View {
                 Spacer(minLength: 8)
 
                 Text(locationText)
-                    .font(.system(size: 13, weight: .medium))
+                    .font(AppConstants.DashboardType.location)
                     .foregroundColor(item.coordinate != nil ? .MTSAccent : .white.opacity(0.58))
                     .lineLimit(1)
             }
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(cardBackground)
+        .background(Color.MTSSurface.opacity(0.5))
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .hoverEffect(.highlight)
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .stroke(borderColor, lineWidth: isFocused ? 1.4 : 1)
@@ -466,23 +478,27 @@ private struct DashboardFeedRow: View {
     }
 
     private var categoryBadge: some View {
-        Label(item.category.rawValue, systemImage: item.category.systemImage)
-            .font(.caption2)
-            .foregroundColor(item.category.color)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 3)
-            .background(item.category.color.opacity(0.16))
-            .cornerRadius(7)
+        HStack(spacing: 4) {
+            Image(systemName: item.category.systemImage)
+            Text(item.category.rawValue)
+        }
+        .font(AppConstants.DashboardType.badge)
+        .imageScale(.small)
+        .foregroundColor(item.category.color)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
+        .background(item.category.color.opacity(0.16))
+        .cornerRadius(4)
     }
 
     private func severityBadge(_ severity: FeedSeverity) -> some View {
         Text(severity.label)
-            .font(.system(size: 10, weight: .semibold))
+            .font(AppConstants.DashboardType.severity)
             .foregroundColor(severity.color)
-            .padding(.horizontal)
-            .padding(.vertical)
+            .padding(.horizontal, 3)
+            .padding(.vertical, 1)
             .background(severity.color.opacity(0.14))
-            .cornerRadius(7)
+            .cornerRadius(4)
     }
 
     private var cardBackground: some View {

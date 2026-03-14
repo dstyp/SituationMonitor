@@ -23,16 +23,16 @@ struct LiveNewsMiniPanel: View {
     var body: some View {
         VStack(spacing: 0) {
 
-            // ── Panel header ──────────────────────────────────────────────
-            panelHeader
-
-            // ── Channel strip ─────────────────────────────────────────────
-            channelStrip
-
-            // ── Player area ───────────────────────────────────────────────
-            playerArea
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+//            // ── Panel header ──────────────────────────────────────────────
+//            panelHeader
+//
+//            // ── Channel strip ─────────────────────────────────────────────
+//            channelStrip
+//
+//            // ── Player area ───────────────────────────────────────────────
+//            playerArea
+//                .frame(maxWidth: .infinity, maxHeight: .infinity)
+//                .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
         }
         .padding(18)
         .background(.clear)

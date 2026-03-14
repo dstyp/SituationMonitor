@@ -324,6 +324,8 @@ private struct TopNavChip: View {
         .buttonStyle(.plain)
         .focused($isFocused)
         .focusEffectDisabled()
+        #if os(tvOS)
         .prefersDefaultFocus(prefersDefaultFocus, in: focusNamespace)
+        #endif
     }
 }

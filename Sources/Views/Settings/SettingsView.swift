@@ -52,7 +52,7 @@ struct SettingsView: View {
                 Text("Real-time global intelligence dashboard")
                     .font(.callout)
                     .foregroundColor(.MTSSecondary)
-                Text("v\(AppConstants.appVersion)  ·  tvOS")
+                Text("v\(AppConstants.appVersion)  ·  \(AppConstants.platformName)")
                     .font(.caption)
                     .foregroundColor(.MTSSecondary)
             }

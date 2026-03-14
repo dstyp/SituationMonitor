@@ -87,10 +87,12 @@ struct NewsCardView: View {
         .MTSCardFocus(isFocused)
         .focusable()
         .focused($isFocused)
+        #if os(tvOS)
         .onPlayPauseCommand {
             // Play/Pause on Siri Remote opens the article detail
             // (Handled by parent via .onTapGesture — this is a tvOS affordance hint)
         }
+        #endif
     }
 }
 

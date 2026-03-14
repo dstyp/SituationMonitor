@@ -123,7 +123,7 @@ struct DashboardMapSection: View {
         .focusable(false)
         .focusEffectDisabled()
         .mapControls { }
-        .frame(width: 1920, height: 1080)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay {
             LinearGradient(
                 colors: [

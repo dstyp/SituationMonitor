@@ -47,7 +47,9 @@ struct FocusableSection<Content: View>: View {
             // so D-pad cannot reach inner controls until the user enters.
             content()
                 .disabled(!isActive)
+                #if os(tvOS)
                 .focusSection()
+                #endif
 
             // Transparent entry button: covers the whole panel at Level 1.
             // This is the only focusable element in the panel until Select is pressed.
@@ -60,7 +62,9 @@ struct FocusableSection<Content: View>: View {
                 .buttonStyle(.plain)
                 .focused($entryFocused)
                 .focusEffectDisabled()
+                #if os(tvOS)
                 .prefersDefaultFocus(prefersDefaultFocus, in: focusNamespace)
+                #endif
             }
         }
         .overlay(
@@ -75,9 +79,11 @@ struct FocusableSection<Content: View>: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         // Menu / Back pressed while inside section → exit to Level 1
+        #if os(tvOS)
         .onExitCommand {
             guard isActive else { return }
             activePanel = nil
         }
+        #endif
     }
 }
